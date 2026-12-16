@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143249">
+  <meta name="referrer" content="no-referrer">
+  <title>出门总是好天气</title>
+  <meta name="description" content="七枚可以玩的运动邮票，一封信和一张可以带走的明信片。">
+  <link rel="icon" href="./favicon-32.png" type="image/png">
+  <link rel="preload" as="image" href="./paint/sunrise.webp" media="(max-aspect-ratio: 799/1000)" fetchpriority="high">
+  <link rel="preload" as="image" href="./paint/sunrise-wide.webp" media="(min-aspect-ratio: 4/5)" fetchpriority="high">
+  <style>html,body{margin:0;height:100%;background:#11374e}#boot{position:fixed;inset:0;pointer-events:none}#boot img{width:100%;height:100%;object-fit:cover}noscript{color:#fff1d6}</style>
+</head>
+<body>
+  <div id="boot" class="morning-print" aria-hidden="true">
+    <picture><source media="(min-aspect-ratio: 4/5)" srcset="./paint/sunrise-wide.webp"><img src="./paint/sunrise.webp" fetchpriority="high" alt=""></picture>
+  </div>
+  <div id="root"></div>
+  <noscript>请打开 JavaScript，拆开这封信。</noscript>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

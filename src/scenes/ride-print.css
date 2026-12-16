@@ -1,0 +1,68 @@
+.stage.ride .scene .ride-controls {
+  gap: 16px;
+  bottom: calc(12.4% + var(--safe-b));
+  z-index: 15;
+}
+.stage.ride .scene .ride-controls .paper-btn {
+  border: 1.7px solid #19354b;
+  border-radius: 2px;
+  font: 500 clamp(16px,2.2vh,20px)/1 var(--font-zh);
+  letter-spacing: .08em;
+  padding: 0 20px;
+  color:#19354b;
+  background:#F7F1DC;
+  box-shadow:none;
+  height:clamp(44px,5.6vh,58px);
+  touch-action:none;
+  transition:background-color .2s, color .2s;
+}
+.stage.ride .scene .ride-controls .hold-btn { background:#19354b; color:#F7F1DC }
+.stage.ride .scene .ride-controls .paper-btn:is(.holding,.on,:active) {background:#f2d638;color:#19354b}
+.stage.ride .scene .ride-controls .paper-btn:focus-visible {outline-color:#d8432f}
+.stage.ride .scene .play-hint {top:auto;bottom:calc(22% + var(--safe-b));color:#19354b;letter-spacing:.08em;text-shadow:none}
+.stage.ride .printed-rider {filter:drop-shadow(-1px 0 #f2d638) drop-shadow(1px 0 #f2d638)}
+.ride-print :is(.ride-leaf,.ride-milepost):focus-visible {outline-color:#d8432f}
+.ride-print .leaf-sway {animation:ride-leaf-sway 4.8s ease-in-out infinite}
+.ride-print .leaf-found {animation:ride-leaf-found 1.35s ease-in-out}
+.ride-print .milepost-nod {transform-origin:0 -105px;animation:ride-post-nod .55s ease-out}
+@keyframes ride-leaf-sway {
+  0%,42%,100% {transform:rotate(0deg)}
+  56% {transform:rotate(-12deg)}
+  68% {transform:rotate(7deg)}
+  82% {transform:rotate(-4deg)}
+}
+@keyframes ride-leaf-found {
+  0%,100% {transform:translate(0,0) rotate(0)}
+  36% {transform:translate(16px,-32px) rotate(-36deg)}
+  64% {transform:translate(30px,-25px) rotate(12deg)}
+}
+@keyframes ride-post-nod {
+  25% {transform:rotate(-7deg)}
+  60% {transform:rotate(3deg)}
+}
+.stage.ride ~ .note-card {
+  width:max-content;
+  top:calc(max(75px,15%) + var(--safe-t));
+  bottom:auto;
+  text-wrap:balance;
+  background:#f7f1dc;
+  color:#19354b;
+  border-radius:1px;
+  box-shadow:3px 4px #19354b;
+}
+.stage.ride ~ .note-card::before {background:#d8432f;border-radius:0}
+@media(max-height:540px) {
+  .stage.ride ~ .note-card {top:auto;bottom:calc(26% + var(--safe-b));padding:9px 16px;font-size:15px}
+}
+@media(hover:hover){
+  .stage.ride .scene .ride-controls .paper-btn:hover{background:#f2d638;color:#19354b}
+}
+@media(max-height:700px) {
+  .stage.ride .scene .ride-controls{bottom:calc(72px + var(--safe-b))}
+  .stage.ride .scene .play-hint{bottom:calc(130px + var(--safe-b))}
+}
+@media(max-height:540px) {
+  .stage.ride .scene .ride-controls{bottom:calc(54px + var(--safe-b))}
+  .stage.ride .scene .ride-controls .paper-btn{height:38px}
+  .stage.ride .scene .play-hint{display:none}
+}

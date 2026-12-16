@@ -1,0 +1,95 @@
+.map-card { position: relative; width: min(94vw, 520px, calc((100vh - 60px) * 0.866)); animation: mapIn 0.6s var(--ease-out) both; }
+.map-svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.45)); }
+.map-close { position: absolute; top: 4px; right: 4px; }
+@keyframes mapIn { from { opacity: 0; transform: translateY(30px) scale(0.92) rotate(-2deg); } to { opacity: 1; transform: none; } }
+.map-place { transition: transform 0.25s; }
+.here-ring { animation: hereSpin 12s linear infinite; transform-origin: 0 0; }
+@keyframes hereSpin { to { transform: rotate(360deg); } }
+
+/* ───────── 球类 ───────── */
+.racket-swing { animation: racketSwing 0.55s cubic-bezier(0.3, 0, 0.2, 1); }
+@keyframes racketSwing { 0% { transform: rotate(0); } 25% { transform: rotate(38deg); } 55% { transform: rotate(-70deg); } 100% { transform: rotate(0); } }
+.pp-swing { animation: ppSwing 0.4s ease-out; }
+@keyframes ppSwing { 0% { transform: rotate(0); } 35% { transform: rotate(-35deg); } 100% { transform: rotate(0); } }
+.wall-sway { animation: wallSway 1.6s ease-out; }
+@keyframes wallSway { 15% { transform: rotate(10deg); } 35% { transform: rotate(-8deg); } 55% { transform: rotate(5deg); } 75% { transform: rotate(-2deg); } }
+.mug-pop { animation: mugPop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes mugPop { from { transform: scale(0) translateY(10px); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.stocking-shake { animation: stockShake 0.8s ease-out; }
+@keyframes stockShake { 20% { transform: rotate(10deg); } 45% { transform: rotate(-8deg); } 70% { transform: rotate(4deg); } }
+
+/* ───────── 骑行 ───────── */
+.snow-clump { animation: clump 1.4s ease-in forwards; }
+@keyframes clump { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(110px) scale(1.3); opacity: 0; } }
+.branch-shake { animation: branchShake 0.6s ease-out; transform-origin: 0 0; }
+@keyframes branchShake { 25% { transform: rotate(2deg); } 50% { transform: rotate(-1.5deg); } 75% { transform: rotate(0.8deg); } }
+.rabbit-hop { animation: rabbitHop 0.9s var(--ease-out); }
+@keyframes rabbitHop { 30% { transform: translate(14px, -30px); } 60% { transform: translate(26px, 0); } 75% { transform: translate(28px, -8px); } 100% { transform: translate(30px, 0); } }
+.ears-up { animation: earsUp 0.9s ease-out; transform-origin: 0 -14px; }
+@keyframes earsUp { 30% { transform: scaleY(1.25); } }
+.star-trail { animation: trail 1.6s ease-out forwards; }
+@keyframes trail { 0% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: -260; opacity: 0; } }
+.stream-shimmer { animation: shimmer 3s linear infinite; }
+@keyframes shimmer { to { stroke-dashoffset: -60; } }
+
+/* ───────── 小木屋 ───────── */
+.flame { transform-origin: 0 0; }
+.flame.f1 { animation: flameA 0.9s ease-in-out infinite alternate; }
+.flame.f2 { animation: flameB 1.13s ease-in-out infinite alternate; }
+.flame.f3 { animation: flameA 0.71s ease-in-out infinite alternate-reverse; }
+@keyframes flameA { 0% { transform: scale(1, 1) skewX(0); } 50% { transform: scale(0.94, 1.08) skewX(-3deg); } 100% { transform: scale(1.05, 0.93) skewX(3deg); } }
+@keyframes flameB { 0% { transform: scale(1.02, 0.95) skewX(2deg); } 100% { transform: scale(0.96, 1.1) skewX(-4deg); } }
+.fire-boost .flame { transition: transform 0.4s; }
+.fire-boost .fire-wrap { transform: scale(1.25); }
+.fire-wrap { transition: transform 0.8s var(--ease-out); transform-origin: 0 0; }
+.fire-glow-pulse { animation: fireGlow 2.4s ease-in-out infinite; }
+@keyframes fireGlow { 0%, 100% { opacity: 0.85; } 40% { opacity: 1; } 70% { opacity: 0.75; } }
+.blanket-wave { animation: blanket 1.4s ease-in-out; transform-origin: 50% 0; }
+@keyframes blanket { 30% { transform: skewX(4deg) scaleY(1.02); } 60% { transform: skewX(-3deg); } }
+.cabin-zoom { transition: transform 1.3s cubic-bezier(0.6, 0, 0.3, 1), opacity 1.3s; }
+
+.globe-wrap { position: relative; width: min(78vw, 380px); aspect-ratio: 1 / 1.12; animation: cardPop 0.8s var(--ease-out) both; touch-action: none; }
+.globe-wrap svg, .globe-wrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.globe-wrap.shaking { animation: globeShake 0.5s ease-in-out; }
+@keyframes globeShake { 20% { transform: rotate(-6deg) translateX(-8px); } 50% { transform: rotate(5deg) translateX(8px); } 80% { transform: rotate(-2deg); } }
+.globe-caption { position: absolute; left: 0; right: 0; bottom: calc(-56px); text-align: center; color: var(--cream); font-size: 15px; letter-spacing: 0.1em; opacity: 0.9; }
+
+/* ───────── 纪念 ───────── */
+.keepsake-actions { position: fixed; left: 0; right: 0; bottom: calc(76px + var(--safe-b)); display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; z-index: 42; padding: 0 12px; animation: fadeIn 1s 2.6s both; }
+.keepsake-actions .paper-btn { height: 46px; padding: 0 18px; font-size: 15px; }
+.keepsake-actions .paper-btn.primary { background: var(--berry); color: var(--cream); }
+.keepsake-title { position: fixed; left: 0; right: 0; text-align: center; z-index: 25; pointer-events: none; color: var(--cream); text-shadow: 0 2px 18px rgba(10, 20, 30, 0.7); }
+.keepsake-title h1 { margin: 0; font-family: var(--font-title); font-style: italic; font-weight: 500; font-size: clamp(22px, 7.2vw, 58px); white-space: nowrap; animation: titleIn 2s var(--ease-out) 0.8s both; }
+.keepsake-title p { margin: 10px 0 0; font-family: var(--font-hand); font-size: clamp(20px, 3.6vw, 30px); animation: titleIn 2s var(--ease-out) 1.6s both; }
+.keepsake-title .foot { font-family: var(--font-title); font-size: 13px; letter-spacing: 0.18em; opacity: 0.7; margin-top: 10px; animation: titleIn 2s var(--ease-out) 2.4s both; text-transform: none; }
+.star-on { opacity: 0; animation: starOn 1.6s ease forwards; }
+@keyframes starOn { to { opacity: 1; } }
+.wish-text { position: fixed; left: 50%; top: 22%; transform: translateX(-50%); z-index: 46; color: #fff6dc; font-size: clamp(16px, 4vw, 22px); letter-spacing: 0.1em; text-shadow: 0 0 16px rgba(255, 220, 150, 0.7); animation: hintIn 6s ease both; white-space: nowrap; pointer-events: none; }
+.postcard-preview { max-width: min(86vw, 420px); max-height: 70vh; border-radius: 4px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); animation: cardPop 0.7s var(--ease-out) both; display: block; user-select: auto; -webkit-user-select: auto; -webkit-touch-callout: default; }
+.postcard-box { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.postcard-box p { margin: 0; color: var(--cream); font-size: 14px; opacity: 0.85; text-align: center; }
+.postcard-box .row-btns { display: flex; gap: 10px; }
+.postcard-box .paper-btn { height: 44px; padding: 0 18px; font-size: 15px; }
+.mini-ball { animation: miniBall 1.1s cubic-bezier(0.3, 0.7, 0.4, 1) both; }
+@keyframes miniBall { 0% { transform: translate(var(--sx), var(--sy)); opacity: 0; } 15% { opacity: 1; } 55% { transform: translate(calc(var(--sx) * 0.4), -14px); } 75% { transform: translate(calc(var(--sx) * 0.12), 0); } 88% { transform: translate(calc(var(--sx) * 0.04), -4px); } 100% { transform: translate(0, 0); } }
+.win-flake { animation: winFlake 6s linear infinite; }
+@keyframes winFlake { from { transform: translate(0, 0); } to { transform: translate(18px, 280px); } }
+.floor-light { animation: floorLight 7s ease-in-out infinite; }
+@keyframes floorLight { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.8; } }
+.spark-up { animation: sparkUp 1.2s var(--ease-out) forwards; }
+@keyframes sparkUp { 0% { transform: translateY(0) scale(0.4); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-46px) scale(1.1) rotate(40deg); opacity: 0; } }
+.env-float { animation: envFloat 3.2s ease-in-out infinite; }
+@keyframes envFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+.ks-star { opacity: 0; animation: ksStar 2.4s ease forwards, twinkle 4s ease-in-out infinite 3s; transform-box: fill-box; transform-origin: center; }
+@keyframes ksStar { from { opacity: 0; } to { opacity: 0.9; } }
+.keepsake-actions .paper-btn:disabled { opacity: 0.7; cursor: progress; }
+.postcard-actions { display: flex; gap: 10px; }
+.postcard-actions .paper-btn { height: 46px; padding: 0 20px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 15px; }
+.postcard-actions .paper-btn svg { width: 20px; height: 20px; }
+.postcard-actions .paper-btn.primary { background: var(--berry); color: var(--cream); }
+.postcard-tip { margin: 0; font-size: 13px; color: var(--cream); opacity: 0.8; letter-spacing: 0.06em; }
+@media (max-width: 520px) {
+  .keepsake-actions { display: grid; grid-template-columns: 1fr 1fr; max-width: 340px; margin: 0 auto; }
+  .keepsake-actions .paper-btn { padding: 0 10px; font-size: 14.5px; }
+}

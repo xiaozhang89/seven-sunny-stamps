@@ -1,0 +1,72 @@
+/* Keep a clear flight path between the two bats. */
+.score-flip .score-page {animation:score-page-turn .44s ease-out;transform-origin:0 0}
+.score-flip .score-right {animation-delay:.09s}
+@keyframes score-page-turn {0%{transform:scaleY(1)}35%{transform:scaleY(.04)}72%{transform:scaleY(1.04)}100%{transform:scaleY(1)}}
+.bench-pair .steam-rest {animation:steam-return 2.9s both}
+.bench-pair .steam-heart {animation:steam-up 2.9s ease-out both}
+@keyframes steam-up {0%{transform:translateY(8px);opacity:0}14%,75%{opacity:1}100%{transform:translateY(-9px);opacity:0}}
+@keyframes steam-return {0%,78%{opacity:0}100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bench-pair .steam-heart{animation:none;opacity:1}.bench-pair .steam-rest{animation:none;opacity:0}.score-flip .score-page{animation:none}}
+.stage:is(.pingpong,.tennis) .scene {background:#0c3851}
+.stage.pingpong .world .port-glass {position:relative; overflow:hidden; width:100%;height:100%;border-radius:50%;pointer-events:auto}
+.stage.pingpong .world .port-glass .frost span {font:500 47px var(--font-zh);color:#ffefd4;top:37%;text-shadow:none;background:#0c3851;padding:5px 10px}
+.stage.pingpong .world .port-glass .frost canvas {opacity:.31}
+.stage.pingpong .world .port-glass .frost.clear canvas {opacity:0}
+.stage.pingpong .ride-controls {bottom:calc(9.8% + var(--safe-b))}
+/* Keep the note away from the paddles, autoplay switch and bottom bar. */
+.stage.pingpong ~ .note-card {top:calc(max(68px,10%) + var(--safe-t));bottom:auto}
+@media(min-aspect-ratio:9/10) {
+ .stage.pingpong ~ .note-card {left:23%;top:calc(max(60px,18%) + var(--safe-t));width:min(360px,39vw)}
+}
+@media(max-height:520px) and (min-aspect-ratio:9/10) {
+ .stage.pingpong ~ .note-card {padding:9px 12px;font-size:14px;line-height:1.4}
+}
+.stage.pingpong .ride-controls .paper-btn {background:#0c3851;color:#ffefd4;box-shadow:none;border-radius:2px;padding-inline:22px;min-height:44px}
+.stage.pingpong .ride-controls .paper-btn.on {background:#bc3019}
+.stage:is(.pingpong,.tennis) ~ .bottom-bar {background:#0c3851;min-height:0;padding-block:4px calc(6px + var(--safe-b))}
+.stage:is(.pingpong,.tennis) ~ .top-bar {background:none;padding-bottom:0}
+.stage:is(.pingpong,.tennis) ~ :is(.bottom-bar,.top-bar) .edge {color:#ffefd4;text-shadow:none}
+.stage:is(.pingpong,.tennis) ~ :is(.bottom-bar,.top-bar) .edge:hover {color:#ffda19}
+.stage:is(.tennis,.pingpong) .play-hint {color:#ffefd4;text-shadow:none;bottom:13%;top:auto;letter-spacing:.05em}
+.stage.pingpong .pp-howto.play-hint {color:#0c3851;bottom:calc(9.8% + var(--safe-b) + 61px)}
+.stage .world .tap:focus-visible {outline:2px dashed #f05b32;outline-offset:4px}
+.stage.tennis .court-guest{animation:guestArrive .4s var(--ease-out) both}
+.stage.tennis .sock-treat{animation:gift-roll-away .5s 1.65s ease-in forwards}
+@keyframes gift-roll-away{to{opacity:0}}
+@keyframes guestArrive{from{opacity:0;translate:18px 0}to{opacity:1;translate:0 0}}
+@media (min-aspect-ratio:9/10) {
+ .stage.tennis .play-hint,.stage.pingpong .pp-howto.play-hint{bottom:auto;top:24%;left:21%;color:#ffefd4}
+}
+@media(min-aspect-ratio:1/2) and (max-aspect-ratio:899/1000){
+ .stage.pingpong .scene{background:#fdead0}
+ .stage.pingpong svg.world{height:min(100%,calc((100% - 120px - var(--safe-b)) * 1.14))}
+ .stage.pingpong .pp-howto.play-hint{display:none}
+ .stage.pingpong .ride-controls {bottom:calc(62px + var(--safe-b))}
+ .stage.tennis .play-hint {bottom:calc(10% + var(--safe-b))}
+}
+@media(max-height:700px) {
+ .stage.pingpong .pp-howto.play-hint{display:none}
+ .stage.tennis .play-hint{display:none}
+ .stage.pingpong .ride-controls{bottom:calc(59px + var(--safe-b))}
+}
+@media(max-height:700px) and (max-aspect-ratio:3/5) {
+ .stage.tennis .play-hint{display:block;bottom:calc(12% + var(--safe-b));font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+ .stage:is(.tennis,.pingpong) .play-hint,.stage.ride .play-hint,.stage.tennis .sock-treat{animation:none}
+}
+@media(max-height:730px) and (min-aspect-ratio:9/10){
+ .stage.tennis svg.world {height:calc(100% - 45px - var(--safe-b))}
+ .stage.pingpong svg.world {height:calc(100% - 45px - var(--safe-b))}
+ .stage.pingpong .scene {background:#fdead0}
+ .stage.pingpong .ride-controls {left:auto;right:calc(var(--safe-r) + 2vw);transform:none;translate:0 0;bottom:calc(60px + var(--safe-b))}
+ .stage.pingpong .ride-controls .paper-btn {font-size:15px;padding-inline:14px;min-height:38px}
+}
+@media(max-height:460px) and (min-aspect-ratio:9/10){
+ .stage.pingpong .ride-controls {left:50%;right:auto;transform:translateX(-50%);bottom:calc(59px + var(--safe-b))}
+ .stage.pingpong .ride-controls .paper-btn {height:35px;min-height:35px}
+}
+@media(max-height:400px) and (min-aspect-ratio:18/10){
+ .stage.pingpong .ride-controls {left:auto;right:calc(var(--safe-r) + 3vw);transform:none;bottom:calc(10px + var(--safe-t));top:20%;align-self:start}
+ .stage.pingpong .ride-controls .paper-btn {outline:1px solid #ffefd4}
+}

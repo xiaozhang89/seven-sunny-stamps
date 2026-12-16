@@ -1,0 +1,149 @@
+/* The small ink sun is shared by the album, the map and the saved card. */
+.canceled,.map-cancel{display:block;position:absolute;bottom:-1%;right:-7%;width:43%;rotate:-16deg;color:#12364a;pointer-events:none}
+.canceled svg,.map-cancel svg{display:block;width:100%;overflow:visible}
+.map-ticket{position:relative;display:block}
+.map-cancel{width:max(45%,26px);right:-8%;bottom:-4%}
+.week-done{letter-spacing:.08em;min-height:40px;margin-block:-7px}
+.week-done span{display:inline-block;font-family:var(--font-ui);transition:translate .3s}
+.week-done:hover span{translate:5px 0}
+@media(prefers-reduced-motion:no-preference){
+  .just-inked{animation:postmark-press .46s calc(var(--lag) + .5s) both cubic-bezier(.28,.9,.44,1.2)}
+  @keyframes postmark-press{0%{opacity:0;scale:1.85;rotate:2deg}48%{opacity:1;scale:.85;rotate:-18deg}73%{scale:1.04}100%{scale:1;rotate:-16deg}}
+}
+@media(max-height:530px) and (min-aspect-ratio:13/10){
+ .map-ticket{width:min(100%,16vh);margin-inline:auto}
+ .map-cancel{width:max(45%,23px)}
+}
+
+/* Keep the controls legible and the current game still while changing sound or light. */
+.settings-shade{position:fixed;inset:0;background:#061d3026;z-index:40}
+.popover{color:#143249;background:#ffefd4;border-radius:2px;padding:15px 19px 18px;max-height:calc(100dvh - 86px - var(--safe-t) - var(--safe-b));overflow-y:auto;overscroll-behavior:contain}
+.popover:before{content:"";display:block;width:18px;height:2px;background:#d83b23;position:absolute;left:19px;top:36px}
+.popover h4{font-size:14px;letter-spacing:.12em;opacity:1;color:#a3331d;margin:0 0 6px}
+.popover .row{min-height:45px;padding-block:5px}
+.popover .switch.on{background:#143249}
+.popover .switch{background:#a79c89}
+.popover .switch:before{content:"";position:absolute;inset:-7px -5px}
+.popover .seg{gap:1px;padding:0;border-radius:2px;overflow:hidden;background:#cdbfa7;border:1px solid #cdbfa7}
+.popover .seg button{min-height:40px;color:#143249;background:#fff5e0;border-radius:0;font-size:14px}
+.popover .seg button.on{background:#143249;color:#ffefd4;box-shadow:none}
+.popover .seg button:focus-visible{outline-offset:-4px}
+.popover :focus-visible,.letter-layer :focus-visible,.post-office .stamp-go:focus-visible{outline:2px dashed #d83b23;outline-offset:3px}
+.top-actions .settings-btn[aria-expanded=true]{color:var(--gold)}
+@media(max-height:430px){
+  .popover{top:calc(50px + var(--safe-t));padding-block:11px 12px;max-height:calc(100dvh - 61px - var(--safe-t) - var(--safe-b))}
+  .popover:before{display:none}
+  .popover .row{min-height:40px}
+}
+
+/* Give the letter its own reading area below the close button, even with a notch. */
+.letter-layer{padding:calc(68px + var(--safe-t)) 0 calc(18px + var(--safe-b))}
+.letter-layer .paper-wrap{overflow:hidden;margin-top:0;max-height:100%;height:min(850px,calc(100dvh - 86px - var(--safe-t) - var(--safe-b)))}
+.letter-layer .paper{padding-bottom:30px;scrollbar-width:thin;scrollbar-color:#b649304c transparent}
+.letter-layer .paper:focus{outline:none}
+.paper .p-line{font-kerning:normal;line-break:strict;word-break:normal;overflow-wrap:anywhere}
+.paper .p-line:empty{min-height:1em}
+.paper .letter-btn{min-height:44px}
+.paper .p-actions{margin-top:23px}
+.paper-more{position:absolute;display:flex;gap:4px;align-items:center;justify-content:center;bottom:0;right:0;left:0;
+  min-height:44px;font:500 14px/1 var(--font-zh);color:var(--seal);letter-spacing:.13em;background:var(--paper);border-radius:0 0 2px 2px;
+  box-shadow:0 -7px 10px #ffefd4;touch-action:pan-y}
+.paper-more svg{width:17px;height:17px;rotate:90deg}
+.paper-more:after,.paper-more:before{content:"";height:1px;background:#b4342344;width:23px;margin-inline:4px}
+.letter-layer .paper-more:focus-visible{outline-offset:-4px}
+@media(min-width:740px) and (min-height:660px){
+ .letter-layer{padding-top:calc(36px + var(--safe-t));padding-bottom:calc(36px + var(--safe-b))}
+ .letter-layer .paper-wrap{height:min(850px,calc(100dvh - 72px - var(--safe-t) - var(--safe-b)))}
+}
+@media(max-height:520px) and (min-width:690px){
+ .letter-layer{padding-block:calc(14px + var(--safe-t)) calc(14px + var(--safe-b))}
+ .letter-layer .paper-wrap{height:calc(100dvh - 28px - var(--safe-t) - var(--safe-b));width:min(568px,calc(100vw - 158px - var(--safe-l) - var(--safe-r)))}
+ .letter-layer .paper{padding-top:30px}
+ .letter-layer .postage{top:13px}
+ .pressed-flower{top:21px}
+}
+@media(max-height:520px){
+ .letter-layer .envelope{--w:min(72vw,54vh,315px)}
+ .envelope-wrap{gap:14px}
+ .envelope .env-seal{width:46px;height:46px;margin:-23px 0 0 -23px}
+ .envelope .env-to .hand{font-size:min(26px,12cqw)!important}
+ .envelope .env-to .from{font-size:12px!important}
+}
+@media(max-width:419px){
+ .letter-layer .paper{padding:31px 21px 26px}
+ .paper .p-line{letter-spacing:.005em}
+ .paper .p-line,.flower-ps{line-height:1.86}
+ .paper .p-greet{margin-bottom:27px}
+ .letter-layer .postage{top:19px}
+ .pressed-flower{top:26px}
+}
+
+/* Full-size objects lifted above the page, preserving native long press on the print. */
+.print-dialog{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;margin:0;border:0;overflow:hidden;color:var(--paper);background:transparent;font-family:var(--font-zh)}
+.print-dialog::backdrop{background:#061b2de8}
+.print-dialog .modal-close{z-index:3;color:#11334a;background:#fff1d6;box-shadow:none}
+.print-dialog .modal-close svg{display:block;margin:auto}
+.globe-view[open]{display:grid;place-items:center;padding:calc(12px + var(--safe-t)) 0 calc(47px + var(--safe-b))}
+.globe-view .globe-wrap{width:min(76vw,calc((100dvh - 122px - var(--safe-t) - var(--safe-b))*.88),385px)}
+.globe-view .globe-caption{bottom:-32px;white-space:nowrap;width:max-content;left:50%;translate:-50% 0;font-size:clamp(13px,2.2vh,18px)}
+.globe-view .globe-wrap:focus-visible{outline-offset:1px}
+.souvenir{gap:clamp(11px,2dvh,23px);padding-top:calc(66px + var(--safe-t));padding-bottom:calc(66px + var(--safe-b))}
+.souvenir .finished-print{width:auto;height:auto;max-width:89%;max-height:calc(100% - 78px);min-height:0;cursor:zoom-in;touch-action:manipulation}
+.souvenir-actions{flex:none;display:grid;justify-items:center;align-items:center;gap:6px}
+.souvenir .save-card{display:inline-flex;align-items:center;justify-content:center;height:44px;text-decoration:none;border-bottom:1px solid currentColor}
+.souvenir .longpress{margin-top:0;letter-spacing:.06em;font-size:13px}
+@media(max-height:700px) and (orientation:portrait){
+ .souvenir{padding-block:calc(58px + var(--safe-t)) calc(58px + var(--safe-b));gap:9px}
+ .souvenir-actions{gap:4px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .souvenir{padding:calc(41px + var(--safe-t)) calc(18px + var(--safe-r)) calc(44px + var(--safe-b)) calc(18px + var(--safe-l));gap:6vw}
+ .souvenir .finished-print{max-width:48%;max-height:96%}
+ .souvenir .longpress{font-size:12px;letter-spacing:0}
+}
+.postcard-view::backdrop{background:var(--post-blue)}
+.loupe-controls{position:absolute;top:calc(12px + var(--safe-t));left:calc(15px + var(--safe-l));display:flex;align-items:center;gap:4px}
+.loupe-controls button{font-size:16px;min-width:44px;height:44px;padding-inline:5px;color:var(--paper)}
+.loupe-controls button:not(:nth-child(2)){font:400 26px/1 system-ui}
+.loupe-controls button:disabled{opacity:.36;cursor:default}
+.loupe-pan{position:absolute;inset:calc(70px + var(--safe-t)) var(--safe-r) calc(10px + var(--safe-b)) var(--safe-l);overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y pinch-zoom;scrollbar-color:#ffefd47a transparent;scrollbar-width:thin;cursor:grab}
+.loupe-pan:active{cursor:grabbing}
+.loupe-print{margin:auto;min-height:100%;display:flex;align-items:center;justify-content:center}
+.loupe-print img{display:block;width:100%;height:auto;max-width:none;flex:none;min-width:0;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+@media(max-height:450px){
+ .loupe-controls{top:calc(3px + var(--safe-t))}
+ .loupe-pan{top:calc(54px + var(--safe-t))}
+ .postcard-view .modal-close{top:calc(3px + var(--safe-t))}
+}
+
+
+/* Leave room for the home indicator and the top controls on shorter screens. */
+.modal-back{padding:calc(15px + var(--safe-t)) calc(14px + var(--safe-r)) calc(15px + var(--safe-b)) calc(14px + var(--safe-l))}
+.print-map{max-width:calc(100vw - 28px - var(--safe-l) - var(--safe-r));max-height:calc(100dvh - 30px - var(--safe-b) - var(--safe-t))}
+@media(max-aspect-ratio:84/100){
+ .stamp-album{--side:min(25vw,calc(18dvh - 34px),166px,max(59px,calc((100dvh - var(--safe-t) - var(--safe-b) - 329px)/3.65)))}
+}
+@media(max-height:700px) and (max-aspect-ratio:84/100){
+ .stamp-album{--side:min(24vw,calc(18dvh - 33px),max(55px,calc((100dvh - var(--safe-t) - var(--safe-b) - 298px)/3.7)))}
+ .week-done{min-height:36px;margin-block:-8px;letter-spacing:.03em}
+}
+@media(min-height:601px) and (max-height:740px){
+ .cabin-plate{width:min(100vw,55vh,calc((100dvh - var(--safe-t) - var(--safe-b) - 70px)*.59));top:calc(49% + (var(--safe-t) - var(--safe-b))*.4)}
+}
+.climb-page:not(.wide-climb) .ascent{top:var(--safe-t);height:calc(100% - var(--safe-t) - var(--safe-b));overflow:visible}
+@media(max-height:680px){
+ .swim-controls p{display:none}
+}
+/* Retain contrast where the sun meets the small place caption. */
+@media(max-aspect-ratio:9/10){
+ .stage:is(.tennis,.pingpong) ~ .top-bar .where{-webkit-text-stroke:3px #0c3851;paint-order:stroke fill}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .album-head .week-ready{display:block;font-size:clamp(13px,3.7vh,16px);margin-top:5px}
+ .week-ready .week-done{min-height:37px;margin-block:-8px}
+ .album-head:has(.week-ready) + .stamp-row{margin-top:4vh}
+}
+@media(max-height:540px) and (min-aspect-ratio:13/10){
+ .stamp-album{--side:min(10.3vw,25vh,calc((100vw - var(--safe-l) - var(--safe-r) - 20px) / 8.65));--gutter:min(2.9vw,calc(var(--side)*.275))}
+}
+.print-map h2{overflow-wrap:anywhere}

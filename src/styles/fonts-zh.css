@@ -1,0 +1,8 @@
+/* scripts/fonts.mjs 生成 LXGW WenKai 子集（SIL Open Font License 1.1） */
+@font-face {
+  font-family: 'LXGW WenKai Sub';
+  src: url('../assets/fonts/wenkai-sub.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}

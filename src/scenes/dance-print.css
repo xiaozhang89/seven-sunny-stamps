@@ -1,0 +1,36 @@
+.dance-print{position:absolute;inset:0;overflow:hidden;background:#11374e;color:#ffefd4}
+.dance-plate{display:block;position:absolute;left:0;top:calc(59px + var(--safe-t));height:calc(100% - 233px - var(--safe-t) - var(--safe-b));width:100%;overflow:visible}
+.dance-plate [role=button],.dance-plate .record-face{cursor:pointer;touch-action:manipulation}
+.dance-plate [role=button]:focus:not(:focus-visible){outline:none}
+.dance-plate [role=button]:focus-visible{outline:2.5px dashed #e54124;outline-offset:4px}
+.dance-panel{position:absolute;bottom:calc(83px + var(--safe-b));left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap}
+.dance-panel p{margin:0 0 16px;letter-spacing:.075em;font-size:clamp(15px,1.96vh,20px)}
+.dance-steps{display:flex;gap:clamp(8px,2.5vw,17px)}
+.dance-steps button{height:clamp(44px,5.55vh,53px);width:clamp(61px,17.4vw,93px);font-size:clamp(16px,2.1vh,20px);letter-spacing:.06em;border:1.5px solid #ffefd4;color:#ffefd4;border-radius:2px;transition:color .15s,background-color .15s}
+.dance-steps .dance-auto{background:#ffda19;border-color:#ffda19;color:#11374e}
+.dance-step[aria-pressed=true]{background:#ffefd4;color:#11374e}
+.dance-steps button:active{transform:translateY(2px)}
+@media(hover:hover){.dance-step:hover{border-color:#ffda19;color:#ffda19}.dance-step[aria-pressed=true]:hover{color:#11374e}.dance-auto:hover{background:#ffefd4;border-color:#ffefd4}}
+.stage.dance~.note-card{top:calc(max(72px,12%) + var(--safe-t));bottom:auto;text-wrap:balance}
+@media(max-height:680px){
+ .dance-plate{top:calc(48px + var(--safe-t));height:calc(100% - 190px - var(--safe-t) - var(--safe-b))}
+ .dance-panel{bottom:calc(65px + var(--safe-b))}
+ .dance-panel p{margin-bottom:8px}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .dance-plate{top:calc(38px + var(--safe-t));left:-11%;height:calc(100% - 81px - var(--safe-t) - var(--safe-b))}
+ .dance-panel{bottom:auto;top:24%;left:auto;right:calc(5vw + var(--safe-r));transform:none}
+ .dance-panel p{display:none}
+ .dance-steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .dance-steps button{width:clamp(61px,10vw,80px)}
+ .stage.dance~.note-card{left:35%;top:calc(58px + var(--safe-t));font-size:15px}
+}
+@media(max-height:500px) and (max-aspect-ratio:6/5){
+ .dance-panel{bottom:calc(58px + var(--safe-b));top:auto;left:50%;right:auto;transform:translateX(-50%)}
+ .dance-panel p{display:none}
+ .dance-steps{display:flex}
+ .dance-plate{top:calc(38px + var(--safe-t));left:0;height:calc(100% - 149px - var(--safe-t) - var(--safe-b))}
+}
+@media(prefers-reduced-motion:reduce){
+ .dance-steps button{transition:none}
+}

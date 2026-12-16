@@ -1,0 +1,24 @@
+.swim-print{background:#11374e;touch-action:none}
+.swim-print .swim-water{touch-action:none;cursor:grab}
+.swim-print .swim-water:active{cursor:grabbing}
+.swim-print .swim-water:focus-visible,.swim-print .swim-boat:focus-visible{outline-color:#e74223;outline-offset:1px}
+.swim-controls{position:absolute;left:50%;bottom:calc(12.4% + var(--safe-b));translate:-50% 0;display:flex;gap:16px;align-items:center;color:#ffefd4;white-space:nowrap}
+.swim-controls p{position:absolute;bottom:calc(100% + 2.9vh);left:50%;translate:-50% 0;margin:0;font:500 clamp(15px,1.95vh,21px)/1.4 var(--font-zh);letter-spacing:.07em}
+.swim-controls button{border:1.5px solid #ffefd4;height:clamp(44px,5.6vh,58px);padding:0 20px;border-radius:2px;font:500 clamp(16px,2.2vh,20px)/1 var(--font-zh);letter-spacing:.08em;color:#ffefd4}
+.swim-controls .swim-step{color:#11374e;background:#ffefd4}
+.swim-controls button:active,.swim-controls button[aria-pressed=true]{color:#11374e;background:#ffdb20;border-color:#ffdb20}
+.swim-controls button:focus-visible{outline-color:#ffdb20}
+.stage.swim ~ .note-card{top:calc(max(72px,13%) + var(--safe-t));bottom:auto;text-wrap:balance}
+.stage.swim ~ .note-card:before{background:#e74223}
+@media(hover:hover){.swim-controls button:hover{border-color:#ffdb20;color:#11374e;background:#ffdb20}}
+@media(max-height:700px){.swim-controls{bottom:calc(70px + var(--safe-b))}.swim-controls p{bottom:calc(100% + 1.9vh)}}
+@media(max-height:540px){.swim-controls{bottom:calc(55px + var(--safe-b))}.swim-controls button{height:39px}.swim-controls p{display:none}.stage.swim ~ .note-card{top:calc(52px + var(--safe-t))}}
+@media(prefers-reduced-motion:no-preference){
+ .swim-print .sun-path{animation:swim-glimmer 5s infinite ease-in-out alternate}
+ .swim-print .sun-path.second{animation-delay:-3s;animation-duration:4s}
+ .swim-skiff{animation:swim-rock 3.9s infinite alternate ease-in-out}
+ .swim-mail{animation:swim-send 1.1s ease-out both}
+ @keyframes swim-glimmer{to{transform:translate(9px,1.7px) scaleX(.95)}}
+ @keyframes swim-rock{0%{transform:translate(-2px,1px) rotate(-4deg)}60%{transform:translate(4px,-2px) rotate(4deg)}100%{transform:translate(6px,1px) rotate(-2deg)}}
+ @keyframes swim-send{30%,65%{transform:translateY(-21px) rotate(10deg)}}
+}
