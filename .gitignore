@@ -1,0 +1,22 @@
+# Local dependencies, exports, recordings, test files
+node_modules/
+dist/
+.work/
+.e2e/
+.vscode/
+.idea/
+.env*
+*.local
+*.log
+*.zip
+*.mp4
+*.mov
+*.wav
+*.webm
+*.tar
+*.har
+.DS_Store
+Thumbs.db
+/src/assets/fonts/wenkai-sub.woff2
+# The project publishes the static docs folder.
+
